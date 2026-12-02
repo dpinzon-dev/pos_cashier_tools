@@ -318,17 +318,6 @@ class PosConfig(models.Model):
         ),
     )
 
-    pos_cashier_tools_persistent_storage = fields.Boolean(
-        string='Solicitar almacenamiento persistente para el POS',
-        default=False,
-        help=(
-            "Al abrir el POS, solicita al navegador que proteja los datos "
-            "locales de IndexedDB contra el borrado automático. El "
-            "navegador decide si concede el permiso; esto no reemplaza "
-            "la sincronización ni garantiza conservar ventas pendientes."
-        ),
-    )
-
     @api.constrains(
         'pos_cashier_tools_barcode_avg_interval_ms',
         'pos_cashier_tools_barcode_min_chars',

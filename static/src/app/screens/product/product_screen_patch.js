@@ -34,47 +34,6 @@ function toMillis(value) {
  * underlying service instance persists for the whole session.
  */
 let numberBufferPatched = false;
-let persistentStorageRequest;
-
-async function requestPersistentStorage() {
-    if (!navigator.storage?.persist || !navigator.storage?.persisted) {
-        console.warn(
-            "[pos_cashier_tools] El navegador no ofrece almacenamiento persistente."
-        );
-        return;
-    }
-
-    if (!persistentStorageRequest) {
-        persistentStorageRequest = (async () => {
-            try {
-                if (await navigator.storage.persisted()) {
-                    console.info(
-                        "[pos_cashier_tools] El almacenamiento del POS ya es persistente."
-                    );
-                    return;
-                }
-
-                const granted = await navigator.storage.persist();
-                if (granted) {
-                    console.info(
-                        "[pos_cashier_tools] El navegador concedió almacenamiento persistente."
-                    );
-                } else {
-                    console.warn(
-                        "[pos_cashier_tools] El navegador no concedió almacenamiento persistente."
-                    );
-                }
-            } catch (error) {
-                console.warn(
-                    "[pos_cashier_tools] No se pudo solicitar almacenamiento persistente:",
-                    error
-                );
-            }
-        })();
-    }
-
-    await persistentStorageRequest;
-}
 
 patch(ProductScreen.prototype, {
     setup() {
@@ -440,7 +399,6 @@ patch(ProductScreen.prototype, {
                         "pos_cashier_tools_scale_pay_total",
                         "pos_cashier_tools_mobile_cart_on_product_screen",
                         "pos_cashier_tools_mobile_colombian_numpad",
-                        "pos_cashier_tools_persistent_storage",
                         "pos_cashier_tools_barcode_avg_interval_ms",
                         "pos_cashier_tools_barcode_min_chars",
                         "pos_cashier_tools_digit_commit_idle_ms",
@@ -510,9 +468,6 @@ patch(ProductScreen.prototype, {
         cashierToolsState.mobileColombianNumpad = Boolean(
             c.pos_cashier_tools_mobile_colombian_numpad
         );
-        if (c.pos_cashier_tools_persistent_storage) {
-            void requestPersistentStorage();
-        }
         this._applyMobileProductPane();
         cashierToolsState.scalePayTotalPriceLoaded = true;
         cashierToolsState.barcodeAvgIntervalMs = c.pos_cashier_tools_barcode_avg_interval_ms || 10;

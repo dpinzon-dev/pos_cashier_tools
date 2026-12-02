@@ -46,10 +46,6 @@
                         <field name="pos_cashier_tools_line_delete_button"/>
                     </group>
 
-                    <group string="Modo sin conexión">
-                        <field name="pos_cashier_tools_persistent_storage"/>
-                    </group>
-
                     <group string="Detección de Escáner"
                            invisible="not pos_cashier_tools_instant_numpad">
                         <field name="pos_cashier_tools_barcode_avg_interval_ms"/>

@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'POS Cashier Tools',
-    'version': '19.0.3.0.5',
+    'version': '19.0.3.0.6',
     'author': 'Diego Alexander Pinzon Camargo',
     'maintainer': 'Diego Alexander Pinzon Camargo',
     'website': 'https://github.com/dpinzon-dev/pos_cashier_tools',
@@ -64,8 +64,7 @@ Puntos clave de diseño
 * Popups de efectivo con teclas especiales y separador de miles.
 * Entrada de precio total para productos pesables y cálculo del peso
   aproximado a múltiplos de 5 gramos.
-* Solicitud opcional de almacenamiento persistente, sujeto al permiso
-  del navegador, e indicador de ventas pendientes y reintentos de sincronización.
+* Indicador de ventas pendientes y reintentos de sincronización.
 
 Migración y licencia
 --------------------------------------------------------------------------------
