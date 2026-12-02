@@ -1,5 +1,7 @@
 # POS Cashier Tools — Odoo 19
 
+**Español** | [English](README.en.md)
+
 Herramientas configurables para agilizar el trabajo del cajero en Productos,
 Pagos y Recibo. Configuración por punto de venta en la pestaña **Acceso Rápido
 (Cashier Tools)**, con permisos de consulta y administración.
