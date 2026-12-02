@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+
+    <!--
+        Odoo 19 renamed the group-category model: what used to be
+        `ir.module.category` is now `res.groups.privilege`, and
+        `res.groups.category_id` is now `res.groups.privilege_id`.
+        Using the old names raises "Invalid field 'category_id' in
+        'res.groups'" during module load.
+
+        The privilege groups both custom groups together in the user
+        form, under Settings > Users, in their own collapsible section
+        instead of being mixed with the standard "Point of Sale"
+        category.
+    -->
+    <record id="privilege_pos_cashier_tools" model="res.groups.privilege">
+        <field name="name">POS Cashier Tools</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <!--
+        Viewer group: shows the Acceso Rápido tab in read-only mode.
+        Implies the standard POS user role so the tab's parent form
+        (pos.config) can be opened at all — without read on pos.config
+        the whole POS config form is hidden and the tab would be
+        unreachable.
+    -->
+    <record id="group_pos_cashier_tools_user" model="res.groups">
+        <field name="name">Usuario</field>
+        <field name="privilege_id" ref="privilege_pos_cashier_tools"/>
+        <field name="implied_ids" eval="[(4, ref('point_of_sale.group_pos_user'))]"/>
+        <field name="comment">
+            Can view the Acceso Rápido tab (keyboard shortcuts) in the
+            Point of Sale configuration, without editing it.
+        </field>
+    </record>
+
+    <!--
+        Editor group: can create, edit and delete shortcut rows and
+        modify the cashier tools settings.
+
+        Implies BOTH the viewer group above AND
+        point_of_sale.group_pos_manager. The latter is required because
+        Odoo enforces write access on the PARENT model (pos.config)
+        whenever a One2many (cashier_hotkey_ids) is saved from its form — even
+        if only the child rows changed. Without it, the save button
+        would raise an AccessError.
+    -->
+    <record id="group_pos_cashier_tools_manager" model="res.groups">
+        <field name="name">Administrador</field>
+        <field name="privilege_id" ref="privilege_pos_cashier_tools"/>
+        <field name="implied_ids" eval="[
+            (4, ref('group_pos_cashier_tools_user')),
+            (4, ref('point_of_sale.group_pos_manager')),
+        ]"/>
+        <field name="comment">
+            Can create, edit and delete POS Cashier Tools keyboard
+            shortcuts and toggles.
+        </field>
+    </record>
+
+</odoo>

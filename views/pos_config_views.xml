@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!--
+        Insertado como página completa del notebook (name="cashier_tools"),
+        justo después de la página nativa "configuration", para que
+        quede junto a "Configuration" y "Check list" como pestaña
+        propia.
+    -->
+    <record id="pos_config_view_form_cashier_tools" model="ir.ui.view">
+        <field name="name">pos.config.form.cashier.tools</field>
+        <field name="model">pos.config</field>
+        <field name="inherit_id" ref="point_of_sale.pos_config_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='configuration']" position="after">
+                <page string="Acceso Rápido (Cashier Tools)" name="cashier_tools"
+                      groups="pos_cashier_tools.group_pos_cashier_tools_user">
+                    <group>
+                        <group string="Numpad y Teclado Fisico">
+                            <field name="pos_cashier_tools_clear_backspace"/>
+                            <field name="pos_cashier_tools_plus_as_backspace"/>
+                            <field name="pos_cashier_tools_double_zero_numpad"/>
+                            <field name="pos_cashier_tools_instant_numpad"/>
+                            <field name="pos_cashier_tools_always_price_mode"/>
+                            <field name="pos_cashier_tools_cash_popups_extras"/>
+                            <field name="pos_cashier_tools_cash_thousand_separator"/>
+                            <field name="pos_cashier_tools_scale_pay_total"/>
+                        </group>
+                        <group string="Navegacion y Pantallas">
+                            <field name="pos_cashier_tools_search_on_click_only"/>
+                            <field name="pos_cashier_tools_arrow_key_navigation"/>
+                            <field name="pos_cashier_tools_qty_arrow_keys"/>
+                            <field name="pos_cashier_tools_escape_as_back"/>
+                            <field name="pos_cashier_tools_select_last_line_on_return"/>
+                            <field name="pos_cashier_tools_price_mode_on_return"/>
+                            <field name="pos_cashier_tools_show_change_on_receipt"/>
+                        </group>
+                        <group string="Numpad Táctil">
+                            <field name="pos_cashier_tools_mobile_colombian_numpad"/>
+                        </group>
+                    </group>
+
+                    <group string="Ajustes móviles">
+                        <field name="pos_cashier_tools_mobile_cart_on_product_screen"/>
+                        <field name="pos_cashier_tools_mobile_payment_amount_popup"/>
+                        <field name="pos_cashier_tools_line_delete_button"/>
+                    </group>
+
+                    <group string="Modo sin conexión">
+                        <field name="pos_cashier_tools_persistent_storage"/>
+                    </group>
+
+                    <group string="Detección de Escáner"
+                           invisible="not pos_cashier_tools_instant_numpad">
+                        <field name="pos_cashier_tools_barcode_avg_interval_ms"/>
+                        <field name="pos_cashier_tools_barcode_min_chars"/>
+                        <field name="pos_cashier_tools_digit_commit_idle_ms"/>
+                        <field name="pos_cashier_tools_barcode_cooldown_ms"/>
+                        <div colspan="2">
+                            <button name="action_open_scanner_test"
+                                    type="object"
+                                    string="Probar Velocidad del Escáner"
+                                    class="btn btn-secondary"
+                                    icon="fa-bolt"/>
+                            <button name="action_reset_scanner_defaults"
+                                    type="object"
+                                    string="Restaurar Valores Predeterminados"
+                                    class="btn btn-link ms-2"
+                                    icon="fa-undo"
+                                    confirm="¿Restaurar los 4 parámetros del escáner a sus valores de fábrica (10, 3, 25, 250)? Los interruptores no se tocarán."/>
+                            <span class="ms-2 text-muted small">
+                                Escanea 2-3 códigos y aplica el umbral recomendado.
+                            </span>
+                        </div>
+                    </group>
+
+                    <field name="cashier_hotkey_ids">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="hotkey" placeholder="k"/>
+                            <field name="action"/>
+                            <field name="product_id"
+                                   placeholder="Elige el producto"
+                                   invisible="action not in ('add_product', 'add_product_price', 'new_order_with_product')"
+                                   required="action in ('add_product', 'add_product_price', 'new_order_with_product')"/>
+                            <field name="employee_id"
+                                   placeholder="Elige el vendedor"
+                                   invisible="action != 'set_salesperson'"
+                                   required="action == 'set_salesperson'"/>
+                            <field name="payment_method_id"
+                                   placeholder="Metodo (opcional para monto exacto)"
+                                   invisible="action not in ('pay_with_method', 'pay_exact_amount')"
+                                   required="action == 'pay_with_method'"/>
+                            <field name="show_mobile_button"/>
+                            <field name="mobile_button_icon"
+                                   placeholder="📦"
+                                   invisible="not show_mobile_button"/>
+                        </list>
+                    </field>
+
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

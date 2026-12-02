@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-inherit="point_of_sale.Navbar" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('status-buttons')]/div[hasclass('oe_status')]" position="after">
+            <div t-if="cashierToolsSyncStatus.pendingOrders or cashierToolsSyncStatus.retryFailures"
+                 class="btn btn-light btn-lg lh-lg h-100 d-flex align-items-center gap-1 pe-none"
+                 t-att-title="cashierToolsSyncStatus.title"
+                 t-att-aria-label="cashierToolsSyncStatus.title">
+                <i t-if="cashierToolsSyncStatus.retryFailures"
+                   class="fa fa-exclamation-triangle text-danger"
+                   aria-hidden="true"/>
+                <i t-else=""
+                   class="fa fa-cloud-upload text-warning"
+                   aria-hidden="true"/>
+                <span t-if="cashierToolsSyncStatus.pendingOrders"
+                      t-esc="cashierToolsSyncStatus.pendingOrders"/>
+                <span t-if="cashierToolsSyncStatus.retryFailures"
+                      class="text-danger">
+                    <i class="fa fa-exclamation-circle" aria-hidden="true"/>
+                    <t t-esc="cashierToolsSyncStatus.retryFailures"/>
+                </span>
+            </div>
+        </xpath>
+        <xpath expr="//button[@t-on-click='onClickScan']" position="replace">
+
+            <!-- Botón para PC -->
+            <button class="btn btn-light btn-lg lh-lg"
+                    t-if="!ui.isSmall and isBarcodeScannerSupported() and ['ProductScreen', 'TicketScreen'].includes(this.pos.router.state.current) and !pos.config.module_pos_restaurant"
+                    t-on-click="onClickScan">
+                <i class="fa fa-fw fa-lg fa-barcode" />
+                <span t-if="this.pos.scanning" class="ms-1">Stop</span>
+            </button>
+
+            <!-- Botón de Cámara para Móvil -->
+            <button class="btn btn-light btn-lg lh-lg"
+                    t-if="ui.isSmall and ['ProductScreen', 'TicketScreen'].includes(this.pos.router.state.current) and !pos.config.module_pos_restaurant"
+                    t-on-click="onClickScan"
+                    title="Escanear con Cámara">
+                <i t-attf-class="fa fa-fw fa-lg {{ this.pos.scanning ? 'fa-times text-danger' : 'fa-camera' }}" />
+            </button>
+
+        </xpath>
+    </t>
+</templates>
