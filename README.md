@@ -18,25 +18,15 @@ Pagos y Recibo. Configuración por punto de venta en la pestaña **Acceso Rápid
 - Calibración de la detección del escáner y prueba de velocidad en navegador.
 - Mejoras de ventanas de efectivo, separador de miles y visualización del cambio.
 - Entrada de precio total para productos pesables y aproximación a 5 gramos.
-- Caché local de configuración, solicitud opcional de almacenamiento persistente
-  e indicador de ventas pendientes y operaciones con reintentos de sincronización.
+- Caché local de configuración e indicador de ventas pendientes y operaciones
+  con reintentos de sincronización.
 
-Requiere `point_of_sale` y `pos_hr`. El almacenamiento persistente depende del
-navegador y no reemplaza la sincronización de ventas.
+Requiere `point_of_sale` y `pos_hr`.
 
-## Instalación y migración
+## Instalación
 
-En una base nueva, colocar la carpeta `pos_cashier_tools` en el directorio de
+Colocar la carpeta `pos_cashier_tools` en el directorio de
 addons, actualizar la lista de aplicaciones e instalar POS Cashier Tools.
-Para sustituir `pos_quick_entry`, utilizar previamente el módulo independiente
-POS Cashier Migration para respaldar, restaurar y verificar la configuración.
-Ese módulo de migración se distribuye por separado.
-El nuevo módulo rechaza la instalación mientras el anterior siga instalado.
-No renombrar únicamente la carpeta de un módulo ya instalado.
-
-El modelo de atajos es `pos.cashier.hotkey`, sus campos de configuración usan
-`pos_cashier_tools_*` y los recursos frontend pertenecen a `@pos_cashier_tools`.
-Las integraciones externas que usen nombres antiguos necesitan ajustarse.
 
 ## Créditos
 
