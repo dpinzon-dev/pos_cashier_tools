@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+
+    <t t-name="pos_cashier_tools.ScannerTestAction">
+        <div class="o_scanner_test p-4 h-100 overflow-auto">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="mb-0">Probar Velocidad del Escáner</h2>
+                <button class="btn btn-link" t-on-click="close">
+                    <i class="fa fa-times"/> Cerrar
+                </button>
+            </div>
+
+            <p class="text-muted">
+                Escanea al menos 2 códigos de barras. Los dígitos no se
+                guardan ni se procesan — solo se mide el tiempo entre
+                caracteres para recomendar un umbral de detección.
+            </p>
+
+            <div class="row g-3 my-4">
+                <div class="col-md-3">
+                    <div class="card text-center h-100">
+                        <div class="card-body">
+                            <div class="display-6" t-esc="state.samples.length"/>
+                            <div class="text-muted small">Muestras</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center h-100">
+                        <div class="card-body">
+                            <div class="display-6" t-esc="Math.round(avgInterval)"/>
+                            <div class="text-muted small">Media (ms)</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center h-100">
+                        <div class="card-body">
+                            <div class="display-6" t-esc="Math.round(medianInterval)"/>
+                            <div class="text-muted small">Mediana (ms)</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center h-100"
+                         t-att-class="{ 'border-success': hasEnoughSamples }">
+                        <div class="card-body">
+                            <div class="display-6 text-success"
+                                 t-esc="recommendedThreshold || '—'"/>
+                            <div class="text-muted small">Umbral recomendado</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <h5>Muestras capturadas</h5>
+                <table t-if="state.samples.length" class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th style="width: 3rem">#</th>
+                            <th>Código</th>
+                            <th class="text-end">Caracteres</th>
+                            <th class="text-end">Mín (ms)</th>
+                            <th class="text-end">Media (ms)</th>
+                            <th class="text-end">Máx (ms)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="state.samples" t-as="sample" t-key="sample_index">
+                            <td t-esc="sample_index + 1"/>
+                            <td><code t-esc="sample.digits"/></td>
+                            <td class="text-end" t-esc="sample.count"/>
+                            <td class="text-end"
+                                t-esc="Math.round(Math.min(...sample.intervals))"/>
+                            <td class="text-end" t-esc="Math.round(sample.avg)"/>
+                            <td class="text-end"
+                                t-esc="Math.round(Math.max(...sample.intervals))"/>
+                        </tr>
+                    </tbody>
+                </table>
+                <p t-else="" class="text-muted fst-italic">
+                    Aún no hay muestras. Escanea un código de barras para
+                    empezar.
+                </p>
+            </div>
+
+            <div class="d-flex gap-2 align-items-center">
+                <button class="btn btn-primary"
+                        t-att-disabled="!hasEnoughSamples"
+                        t-on-click="applyRecommendation">
+                    Aplicar Umbral Recomendado (<t t-esc="recommendedThreshold"/> ms)
+                </button>
+                <button class="btn btn-secondary" t-on-click="reset">
+                    Reiniciar
+                </button>
+                <span t-if="!hasEnoughSamples" class="text-muted small ms-2">
+                    Se necesitan al menos 2 muestras para calcular el umbral.
+                </span>
+            </div>
+
+        </div>
+    </t>
+
+</templates>

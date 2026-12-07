@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <!--
+        Extiende point_of_sale.ReceiptScreen de forma aditiva vía
+        t-inherit: nunca se reemplaza la plantilla original, solo se
+        inserta una tarjeta extra justo después del banner verde de
+        "Pago exitoso".
+
+        Anclaje: el banner verde es el único div con la clase
+        `border-success` de toda la plantilla, así que el xpath se
+        mantiene estable aunque Odoo reorganice otras partes de la
+        pantalla de recibo.
+
+        Posición: como hermano del banner verde dentro del contenedor
+        flex-column `o_payment_successful`, para que apile debajo de
+        él y por encima de los botones de impresión, igual que haría
+        una tarjeta nativa. No se necesita cambiar el layout del padre.
+
+        Estilo: `bg-warning-subtle` + `border-warning` +
+        `text-warning-emphasis` son clases utilitarias de Bootstrap 5.3
+        ya incluidas con Odoo 19 — dan una tarjeta naranja suave que
+        combina con el cuadro verde de éxito sin chocar, y no requieren
+        CSS propio.
+    -->
+    <t t-inherit="point_of_sale.ReceiptScreen" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('border-success')]" position="after">
+            <div t-if="shouldShowChange"
+                 class="d-flex justify-content-between align-items-center mb-3 p-1 p-lg-3 border border-warning rounded-3 bg-warning-subtle text-warning-emphasis fs-3">
+                <span class="fs-4 fw-bold">Cambio</span>
+                <span class="fs-4 fw-bolder" t-esc="formattedChange"/>
+            </div>
+        </xpath>
+    </t>
+</templates>

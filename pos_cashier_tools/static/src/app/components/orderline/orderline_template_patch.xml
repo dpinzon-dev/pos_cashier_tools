@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-inherit="point_of_sale.Orderline" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('line-details')]" position="inside">
+            <button t-if="showCashierToolsDeleteButton"
+                    type="button"
+                    class="btn btn-link text-danger p-0 ms-2 cashier-tools-delete-line"
+                    t-on-click.stop="deleteCashierToolsLine"
+                    title="Eliminar línea">
+                <i class="fa fa-trash"/>
+            </button>
+        </xpath>
+    </t>
+</templates>

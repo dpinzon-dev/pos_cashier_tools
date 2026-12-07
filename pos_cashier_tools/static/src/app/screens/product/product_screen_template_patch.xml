@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="pos_cashier_tools.MobileActions">
+        <div t-if="useMobileActionRow"
+             class="cashier-mobile-actions d-flex flex-shrink-0 gap-2 p-2 overflow-x-auto border-top bg-view"
+             role="toolbar" aria-label="Cashier shortcuts">
+            <button t-foreach="cashierMobile.rows" t-as="row" t-key="row.id"
+                    class="btn btn-primary flex-shrink-0" type="button"
+                    style="min-width: 44px; min-height: 44px;"
+                    t-att-title="row.hotkey" t-att-aria-label="row.mobile_button_icon || row.hotkey"
+                    t-on-click="() => this._runHotkeyAction(row)">
+                <t t-esc="row.mobile_button_icon || row.hotkey"/>
+            </button>
+        </div>
+    </t>
+    <t t-name="pos_cashier_tools.ProductScreenMobileActions"
+       t-inherit="point_of_sale.ProductScreen" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('rightpane')]" position="attributes">
+            <attribute name="style">min-width: 0;</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('leftpane')]/div[hasclass('pads')]" position="after">
+            <t t-call="pos_cashier_tools.MobileActions"/>
+        </xpath>
+        <xpath expr="//div[hasclass('rightpane')]" position="inside">
+            <t t-call="pos_cashier_tools.MobileActions"/>
+        </xpath>
+    </t>
+</templates>

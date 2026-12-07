@@ -1,0 +1,1110 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pos_cashier_tools
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260825\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 17:31+0000\n"
+"PO-Revision-Date: 2026-12-07 17:31+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: en_GB\n"
+
+#. module: pos_cashier_tools
+#: model:res.groups,comment:pos_cashier_tools.group_pos_cashier_tools_manager
+msgid ""
+"\n"
+"            Can create, edit and delete POS Cashier Tools keyboard\n"
+"            shortcuts and toggles.\n"
+"        "
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:res.groups,comment:pos_cashier_tools.group_pos_cashier_tools_user
+msgid ""
+"\n"
+"            Can view the Acceso Rápido tab (keyboard shortcuts) in the\n"
+"            Point of Sale configuration, without editing it.\n"
+"        "
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-python
+#: code:addons/pos_cashier_tools/models/pos_cashier_hotkey.py:0
+msgid ""
+"'%(value)s' no es una tecla válida. Odoo solo reconoce letras minúsculas "
+"(a-z), dígitos (0-9), '<' o '>' como atajos de una sola tecla; símbolos como"
+" '/', '+' o '@' no son compatibles con el sistema de atajos propio de Odoo."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_cashier_hotkey__action
+msgid ""
+"'Ir a Pantalla de Pagos' solo funciona en la pantalla de Productos. 'Validar"
+" Pago' solo funciona en la pantalla de Pagos; no hará nada si se pulsa en "
+"otro sitio. 'Pagar con metodo especifico' y 'Pagar monto exacto' tambien "
+"funcionan solo en la pantalla de Pagos. 'Nueva Orden' e 'Imprimir Recibo' "
+"solo funcionan en la pantalla de recibo, que aparece justo después de "
+"validar un pago. 'Cancelar Orden Actual' pide confirmación antes de "
+"ejecutarse."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model_terms:ir.ui.view,arch_db:pos_cashier_tools.pos_config_view_form_cashier_tools
+msgid ""
+"<span class=\"ms-2 text-muted small\">\n"
+"                                Escanea 2-3 códigos y aplica el umbral recomendado.\n"
+"                            </span>"
+msgstr "<span class=\"ms-2 text-muted small\">\n                                Scan 2-3 barcodes and apply the recommended threshold.\n                            </span>"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_config__pos_cashier_tools_mobile_cart_on_product_screen
+msgid "Abrir POS móvil en el carrito"
+msgstr "Open mobile POS in the cart"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_config__pos_cashier_tools_mobile_payment_amount_popup
+msgid "Abrir teclado de importe al agregar un pago"
+msgstr "Open amount keypad when adding a payment"
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/app/screens/product/product_screen_patch.js:0
+msgid "Acceso Rapido"
+msgstr "Quick access"
+
+#. module: pos_cashier_tools
+#: model_terms:ir.ui.view,arch_db:pos_cashier_tools.pos_config_view_form_cashier_tools
+msgid "Acceso Rápido (Cashier Tools)"
+msgstr "Quick Access (Cashier Tools)"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_cashier_hotkey__action
+msgid "Acción"
+msgstr "Action"
+
+#. module: pos_cashier_tools
+#: model:res.groups,name:pos_cashier_tools.group_pos_cashier_tools_manager
+msgid "Administrador"
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields.selection,name:pos_cashier_tools.selection__pos_cashier_hotkey__action__add_product_price
+msgid "Agregar Producto (línea nueva + modo precio)"
+msgstr "Add product (new line and Price mode)"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields.selection,name:pos_cashier_tools.selection__pos_cashier_hotkey__action__add_product
+msgid "Agregar Producto (normal, suma cantidad)"
+msgstr "Add product (merge quantity)"
+
+#. module: pos_cashier_tools
+#: model_terms:ir.ui.view,arch_db:pos_cashier_tools.pos_config_view_form_cashier_tools
+msgid "Ajustes móviles"
+msgstr "Mobile settings"
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/app/popups/cash_popups_patch.js:0
+msgid "Amount"
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/scanner_test/scanner_test_action.xml:0
+msgid "Aplicar Umbral Recomendado ("
+msgstr "Apply recommended threshold ("
+
+#. module: pos_cashier_tools
+#: model:ir.model,name:pos_cashier_tools.model_pos_cashier_hotkey
+msgid "Atajo de Teclado del TPV"
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_config__cashier_hotkey_ids
+msgid "Atajos de Teclado"
+msgstr "Keyboard shortcuts"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_config__cashier_hotkey_ids
+msgid ""
+"Atajos de teclado disponibles en la pantalla de Productos del TPV. Cada fila"
+" asigna una tecla a una acción: agregar un producto concreto, cambiar el "
+"modo del numpad, eliminar la línea seleccionada, o escribir '00'/'000'."
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/scanner_test/scanner_test_action.xml:0
+msgid ""
+"Aún no hay muestras. Escanea un código de barras para\n"
+"                    empezar."
+msgstr "No samples yet. Scan a barcode to start."
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_config__pos_cashier_tools_clear_backspace
+msgid "Backspace Borra Todo el Valor"
+msgstr "Backspace clears the whole value"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_config__pos_cashier_tools_search_on_click_only
+msgid "Buscador Solo con Clic"
+msgstr "Focus search only on click"
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/app/popups/scale_price_popup.xml:0
+msgid "C"
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields.selection,name:pos_cashier_tools.selection__pos_cashier_hotkey__action__numpad_quantity
+msgid "Cambiar Numpad a Cantidad"
+msgstr "Switch keypad to Quantity"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields.selection,name:pos_cashier_tools.selection__pos_cashier_hotkey__action__numpad_discount
+msgid "Cambiar Numpad a Descuento (%)"
+msgstr "Switch keypad to Discount (%)"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields.selection,name:pos_cashier_tools.selection__pos_cashier_hotkey__action__numpad_price
+msgid "Cambiar Numpad a Precio"
+msgstr "Switch keypad to Price"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields.selection,name:pos_cashier_tools.selection__pos_cashier_hotkey__action__set_salesperson
+msgid "Cambiar Vendedor"
+msgstr "Switch cashier"
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/app/screens/receipt/receipt_screen_template_patch.xml:0
+msgid "Cambio"
+msgstr "Change"
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/app/popups/scale_price_popup.xml:0
+msgid "Cancelar"
+msgstr "Cancel"
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/app/screens/product/product_screen_patch.js:0
+msgid "Cancelar Orden"
+msgstr "Cancel order"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields.selection,name:pos_cashier_tools.selection__pos_cashier_hotkey__action__cancel_order
+msgid "Cancelar Orden Actual"
+msgstr "Cancel current order"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_config__pos_cashier_tools_qty_arrow_keys
+msgid "Cantidad con Flechas Izquierda/Derecha"
+msgstr "Adjust quantity with left/right arrows"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_config__pos_cashier_tools_barcode_min_chars
+msgid ""
+"Cantidad mínima de caracteres consecutivos en una ráfaga antes de que se "
+"active la detección de escáner. Tres es suficiente: ningún humano pulsa tres"
+" teclas a velocidad de escáner. Súbelo si precios cortos escritos a mano se "
+"están descartando; bájalo si códigos de barras muy cortos (4-5 caracteres) "
+"se están colando en el numpad."
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/scanner_test/scanner_test_action.xml:0
+msgid "Caracteres"
+msgstr "Characters"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_config__pos_cashier_tools_barcode_min_chars
+msgid "Caracteres Mínimos para Escáner"
+msgstr "Minimum scanner characters"
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/scanner_test/scanner_test_action.xml:0
+msgid "Cerrar"
+msgstr "Close"
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/app/popups/scale_price_popup.xml:0
+msgid "Cobrar"
+msgstr "Payment"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_cashier_hotkey__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_cashier_hotkey__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_config__pos_cashier_tools_price_mode_on_return
+msgid ""
+"Cuando esta activado, al volver de la pantalla de Pagos a la de Productos el"
+" numpad queda en modo Precio en lugar de Cantidad (el comportamiento "
+"nativo). Util cuando el cajero suele ir a la pantalla de Pagos para "
+"verificar algo y al volver sigue trabajando con precios."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_config__pos_cashier_tools_select_last_line_on_return
+msgid ""
+"Cuando esta activado, al volver de la pantalla de Pagos a la de Productos se"
+" selecciona automaticamente la ultima linea de la orden. Util para seguir "
+"editando la linea que se estaba trabajando antes de ir a cobrar. Se aplica "
+"siempre que se vuelva a ProductScreen desde PaymentScreen, sin importar como"
+" se haya disparado la vuelta."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_config__pos_cashier_tools_always_price_mode
+msgid ""
+"Cuando esta activado, cada vez que cambia la linea seleccionada en la orden "
+"— ya sea porque el cajero hace click en un producto de la rejilla, escanea "
+"un codigo de barras, hace click en una linea existente del pedido o usa "
+"cualquier atajo que agregue/ seleccione una linea — el numpad queda "
+"automaticamente en modo Precio. El cajero puede cambiar manualmente a "
+"Cantidad o Descuento despues de la seleccion; el modo se vuelve a forzar la "
+"proxima vez que cambie la seleccion."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_config__pos_cashier_tools_cash_popups_extras
+msgid ""
+"Cuando esta activado, en los popups de entrada/salida de efectivo, apertura "
+"y cierre de caja, la tecla fisica '+' actua como Backspace (borra el ultimo "
+"caracter) y las teclas '.' o ',' insertan dos ceros de golpe ('00'). Pensado"
+" para igualar el comportamiento de las pantallas de Productos y Pagos."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_config__pos_cashier_tools_arrow_key_navigation
+msgid ""
+"Cuando esta activado, las flechas arriba/abajo del teclado fisico mueven la "
+"seleccion entre las lineas de la orden actual en la pantalla de Productos. "
+"Muy util para editar lineas rapidamente sin raton. Solo afecta a la pantalla"
+" de Productos; no interfiere con el numpad ni con la barra de busqueda."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_config__pos_cashier_tools_qty_arrow_keys
+msgid ""
+"Cuando esta activado, las flechas izquierda y derecha del teclado fisico "
+"ajustan la cantidad de la linea seleccionada en la pantalla de Productos: "
+"izquierda resta 1, derecha suma 1. La cantidad nunca baja de 1 — para "
+"eliminar la linea usa el atajo o el boton de papelera. Solo funciona con al "
+"menos una linea seleccionada."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_config__pos_cashier_tools_cash_thousand_separator
+msgid ""
+"Cuando esta activado, los montos en los popups de entrada/salida de "
+"efectivo, apertura y cierre de caja se muestran con separador de miles (por "
+"ejemplo '50.000') en tiempo real mientras el cajero escribe. No se muestran "
+"decimales."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_config__pos_cashier_tools_scale_pay_total
+msgid ""
+"Cuando esta activado, los productos pesables abren un popup independiente "
+"para ingresar el precio total. El peso se calcula automaticamente y se "
+"aproxima a multiplos de 5 gramos (0.005 kg)."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_config__pos_cashier_tools_escape_as_back
+msgid ""
+"Cuando esta activado, pulsar Escape en la pantalla de Pagos vuelve a la "
+"pantalla de Productos sin necesidad de usar el raton. Escape sigue cerrando "
+"dialogos de forma nativa cuando hay un popup abierto — el atajo solo actua "
+"cuando no hay ningun dialogo activo."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_config__pos_cashier_tools_clear_backspace
+msgid ""
+"Cuando está activado, al pulsar Backspace mientras se escribe un precio, "
+"cantidad o descuento en la pantalla de Productos, se borra el valor completo"
+" de una sola vez en lugar de eliminar solo el último dígito. Desactivado por"
+" defecto para conservar el comportamiento nativo del numpad de Odoo."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_config__pos_cashier_tools_line_delete_button
+msgid ""
+"Cuando está activado, aparece un icono de papelera en las líneas editables "
+"del carrito solo en teléfonos y equipos con pantalla táctil. No aparece en "
+"escritorio sin tacto ni en el recibo final."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_config__pos_cashier_tools_mobile_payment_amount_popup
+msgid ""
+"Cuando está activado, el POS móvil abre el teclado numérico del importe al "
+"agregar un método de pago."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_config__pos_cashier_tools_search_on_click_only
+msgid ""
+"Cuando está activado, la barra de búsqueda en la pantalla de Productos no "
+"recibe el foco automáticamente. El cajero debe hacer clic en ella antes de "
+"escribir, así las pulsaciones accidentales (por ejemplo, cuando olvida "
+"seleccionar una línea primero) no caen en el buscador ni roban el foco a los"
+" atajos de teclado."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_config__pos_cashier_tools_mobile_cart_on_product_screen
+msgid ""
+"Cuando está activado, la pantalla de Productos del POS móvil muestra primero"
+" el carrito al iniciar el POS y al volver a vender después de una venta."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_config__pos_cashier_tools_show_change_on_receipt
+msgid ""
+"Cuando está activado, la pantalla de recibo (que aparece justo después de "
+"validar un pago) muestra el cambio que se debe devolver al cliente, debajo "
+"del monto pagado. Solo se muestra cuando la orden realmente tiene cambio a "
+"devolver (cambio > 0), así que las devoluciones y los pagos exactos no se "
+"ven afectados."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_config__pos_cashier_tools_switch_sign_to_comma
+msgid ""
+"Cuando está activado, la tecla '+/-' (cambiar signo) del numpad táctil "
+"(pantalla de Productos y de Pagos) se reemplaza por una tecla ',' (separador"
+" decimal) en el mismo sitio. Útil cuando el cajero raramente necesita "
+"escribir importes negativos pero sí decimales. Solo afecta al numpad táctil;"
+" el teclado físico queda intacto."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_config__pos_cashier_tools_instant_numpad
+msgid ""
+"Cuando está activado, los dígitos tecleados en el teclado físico mientras se"
+" edita un precio, cantidad o descuento se muestran inmediatamente, sin el "
+"retraso de detección de código de barras que Odoo aplica por defecto. Una "
+"ráfaga de caracteres que llegue más rápido que el 'Umbral Escáner' de abajo "
+"se trata como escaneo y se descarta, así que un lector físico sigue "
+"funcionando normal. Desactívalo si el escáner de esta tienda se comporta de "
+"forma rara."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_config__pos_cashier_tools_plus_as_backspace
+msgid ""
+"Cuando está activado, pulsar la tecla física '+' (normalmente en la esquina "
+"superior derecha del teclado numérico) actúa como Backspace en lugar de su "
+"comportamiento nativo de cambiar el signo. Útil cuando el cajero necesita "
+"corregir el último dígito rápidamente sin mover la mano a la tecla "
+"Backspace."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_config__pos_cashier_tools_double_zero_numpad
+msgid ""
+"Cuando está activado, solo la tecla punto del teclado numérico físico "
+"(NumpadDecimal) escribe '00'. La coma y el punto de la fila superior del "
+"teclado conservan su comportamiento normal."
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/scanner_test/scanner_test_action.xml:0
+msgid "Código"
+msgstr "Code"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_config__pos_cashier_tools_barcode_cooldown_ms
+msgid ""
+"Después de que una ráfaga se detecta como código de barras, se ignoran los "
+"dígitos durante este tiempo para que la cola del escaneo no se cuele en el "
+"numpad. Debe ser cómodamente mayor que la duración total del escaneo (un "
+"código de 13 dígitos a 3 ms/carácter tarda ~40 ms)."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model_terms:ir.ui.view,arch_db:pos_cashier_tools.pos_config_view_form_cashier_tools
+msgid "Detección de Escáner"
+msgstr "Scanner detection"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_cashier_hotkey__display_name
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_config__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/app/screens/product/product_screen_patch.js:0
+msgid "Editar cantidad por precio total"
+msgstr "Edit quantity by total price"
+
+#. module: pos_cashier_tools
+#. odoo-python
+#: code:addons/pos_cashier_tools/models/pos_config.py:0
+msgid ""
+"El 'Enfriamiento tras Escáner' debe ser al menos 50 ms — con menos, la cola "
+"del código de barras puede colarse en el numpad."
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-python
+#: code:addons/pos_cashier_tools/models/pos_config.py:0
+msgid "El 'Retardo de Confirmación' debe ser al menos 5 ms."
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-python
+#: code:addons/pos_cashier_tools/models/pos_config.py:0
+msgid "El 'Umbral Escáner' debe ser al menos 1 ms."
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-python
+#: code:addons/pos_cashier_tools/models/pos_cashier_hotkey.py:0
+msgid ""
+"El metodo de pago '%(method)s' no esta configurado en el Punto de Venta "
+"'%(config)s'. Elige un metodo que este disponible en ese TPV, o agregalo "
+"primero en la configuracion del TPV."
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/app/screens/product/product_screen_patch.js:0
+msgid "El producto configurado no esta disponible en esta sesion."
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/app/screens/product/product_screen_patch.js:0
+msgid ""
+"El producto configurado para este atajo no esta disponible en esta sesion. "
+"Verifica que tenga 'Disponible en TPV' activado y que pertenezca a una "
+"categoria cargada."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model_terms:ir.ui.view,arch_db:pos_cashier_tools.pos_config_view_form_cashier_tools
+msgid "Elige el producto"
+msgstr "Choose a product"
+
+#. module: pos_cashier_tools
+#: model_terms:ir.ui.view,arch_db:pos_cashier_tools.pos_config_view_form_cashier_tools
+msgid "Elige el vendedor"
+msgstr "Choose a cashier"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields.selection,name:pos_cashier_tools.selection__pos_cashier_hotkey__action__delete_line
+msgid "Eliminar Línea Seleccionada"
+msgstr "Delete selected line"
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/app/components/orderline/orderline_template_patch.xml:0
+msgid "Eliminar línea"
+msgstr "Delete line"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_config__pos_cashier_tools_line_delete_button
+msgid "Eliminar líneas desde móviles y pantallas táctiles"
+msgstr "Delete lines on mobile and touchscreens"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_cashier_hotkey__mobile_button_icon
+msgid ""
+"Emoji o texto corto (hasta 4 caracteres) que aparece dentro del botón "
+"flotante móvil. Se rellena automáticamente con un valor por defecto al "
+"elegir la acción, pero puede editarlo libremente. Si se deja vacío, el botón"
+" muestra '+' como valor de reserva."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_cashier_hotkey__employee_id
+msgid ""
+"Empleado que se convierte en el vendedor de la orden actual al pulsar el "
+"atajo. Solo se usa en la acción 'Cambiar Vendedor'."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_config__pos_cashier_tools_mobile_colombian_numpad
+msgid ""
+"En teléfonos y equipos con pantalla táctil, reorganiza la última fila del "
+"numpad como 0, 00 y 000, conservando la tecla de borrar. No afecta al "
+"teclado físico ni a equipos sin pantalla táctil."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields.selection,name:pos_cashier_tools.selection__pos_cashier_hotkey__action__focus_search
+msgid "Enfocar Buscador"
+msgstr "Focus search"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_config__pos_cashier_tools_barcode_cooldown_ms
+msgid "Enfriamiento tras Escáner (ms)"
+msgstr "Scanner cooldown (ms)"
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/app/popups/scale_price_popup.js:0
+msgid "Error"
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/scanner_test/scanner_test_action.xml:0
+msgid ""
+"Escanea al menos 2 códigos de barras. Los dígitos no se\n"
+"                guardan ni se procesan — solo se mide el tiempo entre\n"
+"                caracteres para recomendar un umbral de detección."
+msgstr "Scan at least 2 barcodes. Only character timing is measured to recommend a detection threshold; barcode digits are not saved or processed."
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/app/components/navbar/navbar_template_patch.xml:0
+msgid "Escanear con Cámara"
+msgstr "Scan with camera"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_config__pos_cashier_tools_escape_as_back
+msgid "Escape para Volver Atras"
+msgstr "Escape returns to Products"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields.selection,name:pos_cashier_tools.selection__pos_cashier_hotkey__action__double_zero
+msgid "Escribir 00"
+msgstr "Enter 00"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields.selection,name:pos_cashier_tools.selection__pos_cashier_hotkey__action__triple_zero
+msgid "Escribir 000"
+msgstr "Enter 000"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_cashier_hotkey__id
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_config__id
+msgid "ID"
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields.selection,name:pos_cashier_tools.selection__pos_cashier_hotkey__action__print_receipt
+msgid "Imprimir Recibo (solo en pantalla de recibo)"
+msgstr "Print receipt (Receipt screen)"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields.selection,name:pos_cashier_tools.selection__pos_cashier_hotkey__action__go_to_payment
+msgid "Ir a Pantalla de Pagos"
+msgstr "Open Payment screen"
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/app/screens/payment/payment_screen_patch.js:0
+msgid "La orden ya esta pagada."
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-python
+#: code:addons/pos_cashier_tools/models/pos_cashier_hotkey.py:0
+msgid ""
+"La tecla '%(key)s' ya está asignada a otra acción en la misma pantalla "
+"('%(other_action)s'). Elige una tecla diferente para una de las dos."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_cashier_hotkey__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_cashier_hotkey__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-python
+#: code:addons/pos_cashier_tools/models/pos_config.py:0
+msgid ""
+"Los 'Caracteres Mínimos para Escáner' deben ser al menos 2 — con 1, ningún "
+"patrón de tecleo puede distinguirse de un escaneo."
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/scanner_test/scanner_test_action.xml:0
+msgid "Media (ms)"
+msgstr "Mean (ms)"
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/scanner_test/scanner_test_action.xml:0
+msgid "Mediana (ms)"
+msgstr "Median (ms)"
+
+#. module: pos_cashier_tools
+#: model_terms:ir.ui.view,arch_db:pos_cashier_tools.pos_config_view_form_cashier_tools
+msgid "Metodo (opcional para monto exacto)"
+msgstr "Method (optional for exact amount)"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_cashier_hotkey__payment_method_id
+msgid "Metodo de Pago"
+msgstr "Payment method"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_cashier_hotkey__payment_method_id
+msgid ""
+"Metodo de pago que se usa al pulsar el atajo. Solo se usa en las acciones "
+"'Pagar con metodo especifico' y 'Pagar monto exacto'. Debe pertenecer al "
+"Punto de Venta actual; la validacion se hace al guardar."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_config__pos_cashier_tools_digit_commit_idle_ms
+msgid ""
+"Milisegundos de inactividad tras el último dígito antes de que una ráfaga "
+"humana se confirme al numpad. Más bajo = más instantáneo, pero arriesga "
+"confirmar antes de que los primeros caracteres de un escáner lleguen. 25 ms "
+"se siente instantáneo para un humano y da al detector margen suficiente."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_config__pos_cashier_tools_barcode_avg_interval_ms
+msgid ""
+"Milisegundos promedio entre pulsaciones por debajo de los cuales una ráfaga "
+"de dígitos se trata como escaneo y se descarta. Escáner típico: ~3 ms. "
+"Humano más rápido en teclado numérico: ~30 ms. Los 10 ms por defecto quedan "
+"cómodos en el medio. Súbelo si un escáner lento está dejando dígitos en el "
+"numpad; bájalo si un cajero rápido está siendo confundido con un escáner."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_config__pos_cashier_tools_always_price_mode
+msgid "Modo Precio al Seleccionar"
+msgstr "Price mode on line selection"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_config__pos_cashier_tools_price_mode_on_return
+msgid "Modo Precio al Volver"
+msgstr "Price mode on return"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_config__pos_cashier_tools_show_change_on_receipt
+msgid "Mostrar Cambio en Pantalla de Recibo"
+msgstr "Show change on the receipt screen"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_cashier_hotkey__show_mobile_button
+msgid "Mostrar como Botón Flotante (Móvil)"
+msgstr "Show as a floating button (mobile)"
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/scanner_test/scanner_test_action.xml:0
+msgid "Muestras"
+msgstr "Samples"
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/scanner_test/scanner_test_action.xml:0
+msgid "Muestras capturadas"
+msgstr "Captured samples"
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/scanner_test/scanner_test_action.xml:0
+msgid "Máx (ms)"
+msgstr "Max (ms)"
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/scanner_test/scanner_test_action.xml:0
+msgid "Mín (ms)"
+msgstr "Min (ms)"
+
+#. module: pos_cashier_tools
+#: model_terms:ir.ui.view,arch_db:pos_cashier_tools.pos_config_view_form_cashier_tools
+msgid "Navegacion y Pantallas"
+msgstr "Navigation and screens"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_config__pos_cashier_tools_arrow_key_navigation
+msgid "Navegar Lineas con Flechas"
+msgstr "Navigate lines with arrow keys"
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/app/screens/payment/payment_screen_patch.js:0
+msgid "New amount"
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/app/screens/payment/payment_screen_patch.js:0
+msgid "No hay metodos de pago configurados en este TPV."
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/app/screens/payment/payment_screen_patch.js:0
+msgid "No hay monto pendiente por cobrar en esta orden."
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/app/screens/product/product_screen_patch.js:0
+msgid "No hay tickets previos para reimprimir."
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/app/screens/product/product_screen_patch.js:0
+msgid ""
+"No se pudo agregar el articulo. Intentalo de nuevo o contacta a tu "
+"administrador si el problema persiste."
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/app/screens/product/product_screen_patch.js:0
+msgid "No se pudo agregar el producto a la nueva orden."
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/app/popups/scale_price_popup.js:0
+msgid "No se pudo detectar el precio por kilo del producto."
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/scanner_test/scanner_test_action.js:0
+msgid "No se pudo guardar el umbral. Inténtalo de nuevo."
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/app/screens/product/product_screen_patch.js:0
+msgid "No se pudo reimprimir el ticket."
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/app/screens/product/product_screen_patch.js:0
+msgid "No se puede cambiar la cantidad de una devolucion."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields.selection,name:pos_cashier_tools.selection__pos_cashier_hotkey__action__new_order
+msgid "Nueva Orden (solo en pantalla de recibo)"
+msgstr "New order (Receipt screen)"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields.selection,name:pos_cashier_tools.selection__pos_cashier_hotkey__action__new_order_with_product
+msgid "Nueva Orden + Producto en Precio (solo en pantalla de recibo)"
+msgstr "New order with product in Price mode"
+
+#. module: pos_cashier_tools
+#: model_terms:ir.ui.view,arch_db:pos_cashier_tools.pos_config_view_form_cashier_tools
+msgid "Numpad Táctil"
+msgstr "Touchscreen keypad"
+
+#. module: pos_cashier_tools
+#: model_terms:ir.ui.view,arch_db:pos_cashier_tools.pos_config_view_form_cashier_tools
+msgid "Numpad y Teclado Fisico"
+msgstr "Keypad and physical keyboard"
+
+#. module: pos_cashier_tools
+#: model:res.groups.privilege,name:pos_cashier_tools.privilege_pos_cashier_tools
+msgid "POS Cashier Tools"
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields.selection,name:pos_cashier_tools.selection__pos_cashier_hotkey__action__pay_with_method
+msgid "Pagar con metodo especifico (solo en pantalla de Pagos)"
+msgstr "Pay with selected method (Payment screen)"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields.selection,name:pos_cashier_tools.selection__pos_cashier_hotkey__action__pay_exact_amount
+msgid "Pagar monto exacto (solo en pantalla de Pagos)"
+msgstr "Pay exact amount (Payment screen)"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_config__pos_cashier_tools_scale_pay_total
+msgid "Pago por Precio Total en Balanza"
+msgstr "Enter total price for weighed products"
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/app/popups/scale_price_popup.js:0
+msgid "Pago por precio total"
+msgstr "Pay by total price"
+
+#. module: pos_cashier_tools
+#: model:ir.model,name:pos_cashier_tools.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#. odoo-python
+#: code:addons/pos_cashier_tools/models/pos_config.py:0
+#: code:addons/pos_cashier_tools/static/src/scanner_test/scanner_test_action.xml:0
+#: model_terms:ir.ui.view,arch_db:pos_cashier_tools.pos_config_view_form_cashier_tools
+msgid "Probar Velocidad del Escáner"
+msgstr "Test scanner speed"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_cashier_hotkey__product_id
+msgid "Producto"
+msgstr "Product"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_cashier_hotkey__product_id
+msgid ""
+"Producto que se agrega a la orden al pulsar el atajo. Solo se usa en las dos"
+" acciones 'Agregar Producto'."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_cashier_hotkey__config_id
+msgid "Punto de Venta"
+msgstr "Point of Sale"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_config__pos_cashier_tools_double_zero_numpad
+msgid "Punto del teclado numérico físico como 00"
+msgstr "Numeric keypad decimal key as 00"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields.selection,name:pos_cashier_tools.selection__pos_cashier_hotkey__action__reprint_last
+msgid "Reimprimir Último Ticket"
+msgstr "Reprint latest receipt"
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/scanner_test/scanner_test_action.xml:0
+msgid "Reiniciar"
+msgstr "Reset"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_config__pos_cashier_tools_instant_numpad
+msgid "Respuesta Instantánea del Numpad Físico"
+msgstr "Instant physical keypad response"
+
+#. module: pos_cashier_tools
+#: model_terms:ir.ui.view,arch_db:pos_cashier_tools.pos_config_view_form_cashier_tools
+msgid "Restaurar Valores Predeterminados"
+msgstr "Restore defaults"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_config__pos_cashier_tools_digit_commit_idle_ms
+msgid "Retardo de Confirmación (ms)"
+msgstr "Digit commit delay (ms)"
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/scanner_test/scanner_test_action.xml:0
+msgid "Se necesitan al menos 2 muestras para calcular el umbral."
+msgstr "At least 2 samples are needed to calculate the threshold."
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/app/screens/product/product_screen_patch.js:0
+msgid ""
+"Seguro que quieres cancelar la orden actual? Se perderan todas las lineas y "
+"los datos del cliente asociados."
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-python
+#: code:addons/pos_cashier_tools/models/pos_cashier_hotkey.py:0
+msgid ""
+"Selecciona un metodo de pago para la accion '%(action)s', o cambia la accion"
+" a una que no lo necesite."
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-python
+#: code:addons/pos_cashier_tools/models/pos_cashier_hotkey.py:0
+msgid ""
+"Selecciona un producto para la acción '%(action)s', o cambia la acción a una"
+" que no lo necesite."
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-python
+#: code:addons/pos_cashier_tools/models/pos_cashier_hotkey.py:0
+msgid ""
+"Selecciona un vendedor para la acción '%(action)s', o cambia la acción a una"
+" que no lo necesite."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_config__pos_cashier_tools_select_last_line_on_return
+msgid "Seleccionar Ultima Linea al Volver"
+msgstr "Select last line on return"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_config__pos_cashier_tools_cash_thousand_separator
+msgid "Separador de Miles en Popups de Efectivo"
+msgstr "Thousands separators in cash dialogs"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_cashier_hotkey__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/app/components/navbar/navbar_template_patch.xml:0
+msgid "Stop"
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_cashier_hotkey__show_mobile_button
+msgid ""
+"También muestra esta acción como un pequeño botón flotante en la pantalla de"
+" Productos, colocado de modo que nunca se solape con la rejilla de productos"
+" ni con el numpad. Útil en teléfonos/tablets donde no es posible teclear una"
+" tecla física."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_cashier_hotkey__hotkey
+msgid "Tecla"
+msgstr "Key"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_config__pos_cashier_tools_plus_as_backspace
+msgid "Tecla + del Numpad como Backspace"
+msgstr "Use keypad + as Backspace"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_config__pos_cashier_tools_switch_sign_to_comma
+msgid "Tecla +/- del Numpad Táctil como Coma"
+msgstr "Use touchscreen +/- as decimal separator"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,help:pos_cashier_tools.field_pos_cashier_hotkey__hotkey
+msgid ""
+"Tecla única que dispara la acción de abajo en la pantalla de Productos. Debe"
+" ser una letra minúscula (a-z), un dígito (0-9), '<' o '>' — los únicos "
+"atajos de una sola tecla que reconoce el sistema de atajos de Odoo (símbolos"
+" como '/', '+' o '@' se rechazan)."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_config__pos_cashier_tools_mobile_colombian_numpad
+msgid "Teclado colombiano en móviles y pantallas táctiles"
+msgstr "Colombian keypad on mobile and touchscreens"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_config__pos_cashier_tools_cash_popups_extras
+msgid "Teclas Especiales en Popups de Efectivo"
+msgstr "Special keys in cash dialogs"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_config__pos_cashier_tools_barcode_avg_interval_ms
+msgid "Umbral Escáner (ms entre teclas)"
+msgstr "Scanner threshold (ms between keys)"
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/scanner_test/scanner_test_action.js:0
+msgid "Umbral del escáner actualizado a %s ms."
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/scanner_test/scanner_test_action.xml:0
+msgid "Umbral recomendado"
+msgstr "Recommended threshold"
+
+#. module: pos_cashier_tools
+#: model:res.groups,name:pos_cashier_tools.group_pos_cashier_tools_user
+msgid "Usuario"
+msgstr "User"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields.selection,name:pos_cashier_tools.selection__pos_cashier_hotkey__action__validate_payment
+msgid "Validar Pago"
+msgstr "Validate payment"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_cashier_hotkey__employee_id
+msgid "Vendedor"
+msgstr "Cashier"
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/app/screens/product/product_screen_patch.js:0
+msgid "Vendedor: %s"
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/app/components/navbar/navbar_patch.js:0
+msgid "Ventas pendientes de sincronizar: %s. Operaciones con reintentos: %s."
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/app/screens/product/product_screen_patch.js:0
+msgid "Volver"
+msgstr "Back"
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields.selection,name:pos_cashier_tools.selection__pos_cashier_hotkey__action__go_back
+msgid "Volver Atras (solo en pantalla de Pagos)"
+msgstr "Return to Products (Payment screen)"
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/app/popups/scale_price_popup.xml:0
+msgid "ingrese el valor"
+msgstr "Enter the amount"
+
+#. module: pos_cashier_tools
+#: model_terms:ir.ui.view,arch_db:pos_cashier_tools.pos_config_view_form_cashier_tools
+msgid "k"
+msgstr ""
+
+#. module: pos_cashier_tools
+#. odoo-javascript
+#: code:addons/pos_cashier_tools/static/src/scanner_test/scanner_test_action.xml:0
+msgid "ms)"
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model_terms:ir.ui.view,arch_db:pos_cashier_tools.pos_config_view_form_cashier_tools
+msgid ""
+"¿Restaurar los 4 parámetros del escáner a sus valores de fábrica (10, 3, 25,"
+" 250)? Los interruptores no se tocarán."
+msgstr ""
+
+#. module: pos_cashier_tools
+#: model:ir.model.fields,field_description:pos_cashier_tools.field_pos_cashier_hotkey__mobile_button_icon
+msgid "Ícono del Botón Flotante"
+msgstr "Floating button icon"

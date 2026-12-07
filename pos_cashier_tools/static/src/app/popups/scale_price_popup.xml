@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_cashier_tools.ScalePricePopup">
+        <Dialog title="title" bodyClass="'d-flex flex-column justify-content-center'" size="'md'">
+            <div class="input-group input-group-lg mb-3">
+                <span class="input-group-text" t-esc="currencySymbol"/>
+                <input type="text"
+                       inputmode="decimal"
+                       class="form-control fs-3 text-end"
+                       placeholder="ingrese el valor"
+                       t-ref="priceInput"
+                       t-att-readonly="this.ui.isSmall"
+                       t-att-value="uiState.manualPrice"
+                       t-on-input="onInputPrice"
+                       t-on-keydown="onKeydown"/>
+                <button t-if="this.ui.isSmall"
+                        type="button"
+                        class="btn btn-outline-secondary btn-lg"
+                        t-on-click="() => this.onNumpadClick('clear')">
+                    C
+                </button>
+            </div>
+            <div t-if="this.ui.isSmall" class="d-grid gap-2 mb-3"
+                 style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+                <button t-foreach="['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '00', '000']"
+                        t-as="key"
+                        t-key="key"
+                        type="button"
+                        class="btn btn-secondary btn-lg py-3"
+                        t-on-click="() => this.onNumpadClick(key)">
+                    <t t-esc="key"/>
+                </button>
+            </div>
+            <t t-set-slot="footer">
+                <div class="d-flex flex-grow-1 justify-content-center w-100">
+                    <button type="button"
+                            class="btn btn-success btn-lg lh-lg me-2 flex-fill"
+                            t-on-click="confirmByPrice">
+                        Cobrar
+                    </button>
+                    <button type="button"
+                            class="btn btn-secondary btn-lg lh-lg flex-fill"
+                            t-on-click="cancel">
+                        Cancelar
+                    </button>
+                </div>
+            </t>
+        </Dialog>
+    </t>
+</templates>

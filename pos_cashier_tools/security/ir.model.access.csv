@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pos_cashier_hotkey_manager,pos.cashier.hotkey.manager,model_pos_cashier_hotkey,point_of_sale.group_pos_manager,1,1,1,1
+access_pos_cashier_hotkey_user,pos.cashier.hotkey.user,model_pos_cashier_hotkey,point_of_sale.group_pos_user,1,0,0,0
+access_pos_cashier_hotkey_cashier_tools_user,pos.cashier.hotkey.cashier.tools.user,model_pos_cashier_hotkey,pos_cashier_tools.group_pos_cashier_tools_user,1,0,0,0
+access_pos_cashier_hotkey_cashier_tools_manager,pos.cashier.hotkey.cashier.tools.manager,model_pos_cashier_hotkey,pos_cashier_tools.group_pos_cashier_tools_manager,1,1,1,1

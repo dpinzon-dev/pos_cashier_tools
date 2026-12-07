@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-inherit="point_of_sale.ClosePosPopup" t-inherit-mode="extension">
+        
+        <!-- 1. Diferencia en Métodos de Pago en Efectivo -->
+        <xpath expr="//div[span[text()='Difference']]" position="attributes">
+            <attribute name="t-att-class">{
+                'text-danger fw-bold': diff &lt; 0,
+                'text-warning fw-bold': diff > 0
+            }</attribute>
+        </xpath>
+
+        <!-- 2. Diferencia en Métodos de Pago no Efectivo (Bancos, etc.) -->
+        <xpath expr="//t[@t-set='_showDiff']/following-sibling::div[1]" position="attributes">
+            <attribute name="t-att-class">{
+                'text-danger fw-bold': diff &lt; 0,
+                'text-warning fw-bold': diff > 0
+            }</attribute>
+        </xpath>
+        
+    </t>
+</templates>
