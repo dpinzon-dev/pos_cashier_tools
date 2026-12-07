@@ -1,141 +1,135 @@
 # POS Cashier Tools — Odoo 19
 
-**Español** | [English](README.en.md)
+**English** | [Español](README.es.md)
 
-Herramientas para agilizar el trabajo del cajero en Odoo 19 desde un teclado
-físico, un teléfono o una pantalla táctil. Permite configurar atajos y ajustes
-independientes para cada punto de venta en las pantallas de Productos, Pagos y
-Recibo.
+Tools that help cashiers work faster in Odoo 19 using a physical keyboard,
+a phone, or a touchscreen. Configure separate shortcuts and settings for each
+point of sale across the Products, Payment, and Receipt screens.
 
-## Requisitos
+## Requirements
 
 - Odoo 19.
-- Punto de Venta (`point_of_sale`) y POS HR (`pos_hr`).
-- Productos, empleados y métodos de pago configurados para las acciones que
-  los necesiten.
+- Point of Sale (`point_of_sale`) and POS HR (`pos_hr`).
+- Products, employees, and payment methods configured for the actions that
+  require them.
 
-## Instalación
+## Installation
 
-1. Colocar la carpeta `pos_cashier_tools` en un directorio incluido en el
-   `addons_path` de Odoo.
-2. Reiniciar Odoo, actualizar la lista de aplicaciones e instalar **POS Cashier
-   Tools**.
-3. Asignar los permisos correspondientes al usuario que configurará el módulo.
-4. Abrir la configuración del punto de venta y entrar en la pestaña **Acceso
-   Rápido (Cashier Tools)**.
-5. Activar los ajustes deseados y agregar las filas de atajos. Guardar y volver
-   a cargar el TPV para aplicar la configuración.
+1. Place the `pos_cashier_tools` folder in a directory included in Odoo's
+   `addons_path`.
+2. Restart Odoo, update the apps list, and install **POS Cashier Tools**.
+3. Assign the appropriate permissions to the user who will configure the module.
+4. Open the point of sale configuration and select the **Acceso Rápido
+   (Cashier Tools)** tab.
+5. Enable the desired settings and add shortcut rows. Save and reload the POS
+   to apply the configuration.
 
-## Funciones
+## Features
 
-### Atajos por pantalla
+### Shortcuts by screen
 
-Cada fila permite elegir una tecla, una acción y, cuando corresponda, un
-producto, vendedor o método de pago. Las teclas admitidas son `a-z`, `0-9`,
-`<` y `>`, sin combinaciones de modificadores. Se valida que no haya teclas
-duplicadas dentro de la misma pantalla y punto de venta; una tecla puede
-usarse para acciones distintas en pantallas diferentes.
+Each row assigns a key to an action and, where needed, a product, cashier, or
+payment method. Supported keys are `a-z`, `0-9`, `<`, and `>`, without modifier
+combinations. Duplicate keys within the same screen and point of sale are
+rejected; the same key can perform different actions on different screens.
 
-Los atajos respetan los campos de texto: no ejecutan acciones mientras el
-cajero escribe en un buscador, nota u otro campo de entrada.
+Shortcuts respect text fields: they do not trigger actions while the cashier
+is typing in a search field, note, or another text input.
 
-| Pantalla | Acciones disponibles |
+| Screen | Available actions |
 | --- | --- |
-| Productos | Agregar un producto sumando cantidad; agregarlo como línea independiente y pasar a modo Precio; eliminar la línea seleccionada; cambiar a Cantidad, Precio o Descuento; escribir `00` o `000`; ir a Pagos; cambiar vendedor; enfocar el buscador; reimprimir el último ticket disponible; cancelar la orden con confirmación. |
-| Pagos | Validar el pago; volver a Productos; cobrar con un método específico; pagar el saldo exacto. |
-| Recibo | Crear una nueva orden; imprimir el recibo; iniciar una orden con un producto preseleccionado en modo Precio. |
+| Products | Add a product and merge its quantity; add it as a separate line and switch to Price mode; delete the selected line; switch to Quantity, Price, or Discount mode; enter `00` or `000`; open Payment; switch cashier; focus search; reprint the latest available receipt; cancel the order with confirmation. |
+| Payment | Validate payment; return to Products; pay using a specific method; pay the exact outstanding balance. |
+| Receipt | Create a new order; print the receipt; start an order with a preselected product in Price mode. |
 
-Los atajos de cobro completan el saldo pendiente con el método elegido y
-solicitan la validación. Si el método utiliza un terminal sin pagos rápidos,
-respetan el proceso del terminal. Para el pago exacto, si no se elige un
-método en el atajo, se prioriza el efectivo y después el primer método
-configurado según su secuencia.
+Payment shortcuts fill the outstanding balance using the selected method and
+request validation. For methods using a terminal without fast payments, they
+respect the terminal's payment flow. When no method is selected for exact
+payment, cash is preferred, followed by the first configured method in sequence.
 
-### Teclado físico y edición de líneas
+### Physical keyboard and order line editing
 
-- **Backspace borra todo:** permite limpiar el valor completo que se está
-  editando en lugar de borrar solo el último dígito.
-- **`+` como Backspace:** reutiliza la tecla de suma para corregir importes.
-- **Punto del teclado numérico como `00`:** la tecla `NumpadDecimal` escribe
-  dos ceros; el punto y la coma del resto del teclado conservan su función.
-- **Respuesta instantánea:** reduce la espera al ingresar dígitos manualmente
-  y utiliza parámetros ajustables para distinguirlos de un escaneo.
-- **Flechas arriba/abajo:** permiten seleccionar las líneas del carrito.
-- **Flechas izquierda/derecha:** restan o suman una unidad a la línea
-  seleccionada, con un mínimo de una unidad.
-- **Modo Precio al seleccionar:** cambia automáticamente a edición de precio
-  al seleccionar o agregar una línea.
+- **Clear the whole value with Backspace:** clear the value being edited
+  instead of deleting only its last digit.
+- **Use `+` as Backspace:** repurpose the plus key to correct amounts.
+- **Numeric keypad decimal key as `00`:** `NumpadDecimal` enters two zeros;
+  decimal punctuation elsewhere on the keyboard keeps its normal behavior.
+- **Instant response:** reduce the delay when entering digits manually, with
+  adjustable parameters to distinguish typing from barcode scans.
+- **Up/down arrows:** select order lines in the cart.
+- **Left/right arrows:** decrease or increase the selected line's quantity
+  by one, with a minimum quantity of one.
+- **Price mode on selection:** automatically switch to price editing when
+  selecting or adding an order line.
 
-### Buscador y navegación
+### Search and navigation
 
-- Opción para evitar que el buscador reciba el foco automáticamente.
-- Atajo configurable para entrar al buscador.
-- `Esc` sale del buscador sin borrar la búsqueda y permite volver a usar
-  los atajos.
-- Opción para volver de Pagos a Productos con `Esc` cuando no hay un diálogo
-  abierto.
-- Opciones para seleccionar la última línea y activar el modo Precio al
-  regresar de Pagos a Productos.
+- Option to prevent search from automatically receiving focus.
+- Configurable shortcut to focus the search field.
+- `Esc` leaves the search field without clearing the search and lets cashiers
+  use shortcuts again.
+- Option to return from Payment to Products with `Esc` when no dialog is open.
+- Options to select the last order line and activate Price mode when returning
+  from Payment to Products.
 
-### Teléfonos y pantallas táctiles
+### Phones and touchscreens
 
-- Botones flotantes para las acciones configuradas, con emoji o texto de hasta
-  cuatro caracteres y orden definido por las filas de atajos.
-- Opción para abrir el TPV móvil directamente en el carrito al iniciar o
-  comenzar una nueva venta.
-- Apertura del teclado de importe al agregar un método de pago en móvil.
-- Teclado colombiano con una fila `0`, `00` y `000`, conservando la tecla
-  de borrar, en teléfonos y equipos táctiles.
-- Botón de papelera en las líneas editables del carrito para eliminarlas
-  desde teléfonos y equipos táctiles.
-- Ajuste del escaneo con cámara para alternarlo sin recrear la pantalla.
+- Floating buttons for configured actions, with an emoji or label of up to
+  four characters, ordered by shortcut rows.
+- Option to open the mobile POS directly in the cart on startup or when
+  starting a new sale.
+- Automatically open the amount keypad when adding a payment method on mobile.
+- Colombian currency keypad with a `0`, `00`, and `000` row while keeping the
+  delete key, on phones and touchscreen devices.
+- Trash button on editable cart lines to remove them on phones and touchscreens.
+- Camera scanning adjustment to toggle scanning without recreating the screen.
 
-### Escáner de códigos de barras
+### Barcode scanner
 
-La respuesta instantánea del teclado permite ajustar cuatro parámetros para
-separar la escritura manual de las ráfagas de un lector:
+Instant keyboard response includes four adjustable parameters to distinguish
+manual typing from scanner bursts:
 
-| Parámetro | Valor inicial | Finalidad |
+| Parameter | Initial value | Purpose |
 | --- | --- | --- |
-| Umbral entre teclas | 10 ms | Identificar ráfagas rápidas como posibles escaneos. |
-| Caracteres mínimos | 3 | Exigir una cantidad mínima de caracteres para detectar un escaneo. |
-| Retardo de confirmación | 25 ms | Esperar una pausa breve antes de confirmar los dígitos manuales. |
-| Enfriamiento tras escáner | 250 ms | Evitar que los últimos dígitos de un escaneo entren en el teclado numérico. |
+| Interval threshold | 10 ms | Identify fast bursts as possible scans. |
+| Minimum characters | 3 | Require a minimum burst length to detect a scan. |
+| Commit delay | 25 ms | Wait for a short pause before committing manually entered digits. |
+| Scanner cooldown | 250 ms | Prevent trailing scan digits from reaching the numeric keypad. |
 
-Incluye una prueba de velocidad en el navegador para medir escaneos y aplicar
-un umbral recomendado. Un botón restaura los cuatro parámetros iniciales sin
-cambiar los demás interruptores.
+Includes a browser-based speed test to measure scans and apply a recommended
+threshold. A reset button restores the four initial parameters without changing
+other toggles.
 
-### Efectivo, recibos y productos pesables
+### Cash, receipts, and weighed products
 
-- Teclas especiales en ventanas de apertura, cierre y entrada/salida de
-  efectivo: `+` para borrar y `.` o `,` para escribir `00`.
-- Separador de miles en esas ventanas mientras se escribe, sin decimales.
-- Visualización opcional del cambio en la pantalla posterior al pago,
-  únicamente cuando hay un importe positivo por devolver.
-- Entrada del precio total para productos pesables: calcula el peso a partir
-  del precio por unidad y lo aproxima a múltiplos de `0,005 kg` (5 gramos).
+- Special keys in opening, closing, and cash in/out dialogs: `+` to delete
+  and `.` or `,` to enter `00`.
+- Thousands separators in those dialogs while typing, without decimal places.
+- Optional change display on the screen shown after payment, only when there
+  is a positive amount to return.
+- Total price entry for weighed products: calculate weight from the unit price
+  and round it to multiples of `0.005 kg` (5 grams).
 
-### Configuración y seguimiento
+### Configuration and monitoring
 
-- Configuración y atajos independientes para cada punto de venta.
-- Roles de consulta y administración; el administrador puede gestionar las
-  filas de atajos y los ajustes del TPV.
-- Caché local de la última configuración cargada para recuperar los ajustes
-  si falla su consulta al servidor.
-- Indicadores en la barra del TPV para ventas pendientes de sincronizar y
-  operaciones que llevan más de un intento.
+- Separate settings and shortcuts for each point of sale.
+- Viewing and administration roles; administrators can manage shortcut rows
+  and POS settings.
+- Local cache of the last loaded configuration to recover settings if the
+  server request fails.
+- POS navbar indicators for sales awaiting synchronization and operations
+  with more than one attempt.
 
-Las opciones se activan por separado para adaptar el módulo a cada caja.
+Options can be enabled independently to suit each checkout.
 
-## Créditos
+## Credits
 
-Autor y mantenedor: **Diego Alexander Pinzon Camargo**.
+Author and maintainer: **Diego Alexander Pinzon Camargo**.
 
-## Licencia
+## License
 
-GNU AGPL versión 3. Permite modificar y reutilizar el código conservando el
-copyleft y cumpliendo las obligaciones de publicación del código correspondiente.
-Consultar [LICENCIA.md](LICENCIA.md) y [LICENSE](LICENSE).
+GNU AGPL version 3. Modification and reuse are permitted subject to the license's
+copyleft and corresponding source code requirements.
+See [LICENCIA.md](LICENCIA.md) (Spanish) and [LICENSE](LICENSE) (English).
 
-Repositorio de código fuente: [POS Cashier Tools](https://github.com/dpinzon-dev/pos_cashier_tools).
+Source repository: [POS Cashier Tools](https://github.com/dpinzon-dev/pos_cashier_tools).

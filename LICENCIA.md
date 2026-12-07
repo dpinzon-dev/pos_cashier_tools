@@ -10,9 +10,9 @@ entrega del código fuente correspondiente. Las versiones modificadas ofrecidas
 para uso por red deben ofrecer ese código a los usuarios que interactúan con
 ellas, conforme a la sección 13.
 
-El sitio web y la información del módulo identifican el repositorio de código
-fuente. Al distribuir una versión modificada o facilitar su uso por red,
-debe garantizarse el acceso al código correspondiente cuando lo exija la
+El módulo se distribuye con su código fuente. Los README identifican el
+repositorio de desarrollo. Al distribuir una versión modificada o facilitar
+su uso por red, debe garantizarse el acceso al código correspondiente cuando lo exija la
 licencia. Un enlace a un repositorio privado no concede acceso por sí solo.
 
 Autor y mantenedor: **Diego Alexander Pinzon Camargo**.
@@ -27,8 +27,7 @@ AGPL-3. La compatibilidad se ha revisado para las dependencias Community
 `point_of_sale` y `pos_hr` de este módulo; las dependencias adicionales que se
 incorporen en el futuro deberán revisarse por separado.
 
-Las copias previas de POS Quick Entry publicadas bajo LGPL-3 conservan esa
-licencia. Este cambio no revoca los derechos concedidos sobre esas versiones.
+Las licencias otorgadas sobre versiones anteriores conservan su vigencia.
 
 Referencias:
 

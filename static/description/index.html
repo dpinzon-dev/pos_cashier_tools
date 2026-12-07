@@ -1,37 +1,79 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="utf-8"/>
-    <title>POS Cashier Tools — Información del módulo</title>
+    <title>POS Cashier Tools — Odoo 19</title>
 </head>
 <body>
     <section class="container py-4">
         <h1>POS Cashier Tools</h1>
-        <p>Herramientas para agilizar el trabajo del cajero en Odoo 19.</p>
-        <h2>Funciones principales</h2>
+        <p>Configurable shortcuts and checkout tools for Odoo 19 cashiers
+            using physical keyboards, phones and touchscreens.</p>
+        <h2>Keyboard shortcuts by screen</h2>
         <ul>
-            <li>Atajos configurables para productos, líneas, vendedor, pagos y recibos.</li>
-            <li>Ajustes del teclado físico y táctil, doble y triple cero y modo precio.</li>
-            <li>Buscador con acceso por atajo y salida mediante Escape.</li>
-            <li>Botones móviles, navegación del carrito y teclado colombiano.</li>
-            <li>Calibración y prueba de velocidad del escáner.</li>
-            <li>Mejoras de efectivo, separadores de miles y visualización del cambio.</li>
-            <li>Entrada del precio total para productos pesables.</li>
-            <li>Indicadores de ventas pendientes de sincronización y operaciones con reintentos.</li>
+            <li><strong>Products:</strong> add products with merged quantities or
+                as separate lines in Price mode; delete selected lines; switch
+                between Quantity, Price and Discount; enter 00 or 000; open
+                Payment; switch cashier; focus search; reprint the latest
+                available receipt; cancel the order with confirmation.</li>
+            <li><strong>Payment:</strong> validate payment, return to Products,
+                pay using a specific method or fill the exact outstanding
+                balance. Payment terminal flows are respected.</li>
+            <li><strong>Receipt:</strong> print the receipt, start a new order
+                or start an order with a preselected product in Price mode.</li>
         </ul>
-        <p>La configuración se realiza por punto de venta en la pestaña
-            <strong>Acceso Rápido (Cashier Tools)</strong>.</p>
-        <h2>Instalación y migración</h2>
-        <p>Requiere Punto de Venta y POS HR. Para sustituir POS Quick Entry,
-            utilizar previamente POS Cashier Migration para respaldar,
-            restaurar y verificar los ajustes y atajos.</p>
-        <h2>Licencia y código fuente</h2>
-        <p>GNU Affero General Public License, versión 3 (AGPL-3).
-            El código puede estudiarse, modificarse y reutilizarse conforme
-            a sus términos.</p>
-        <p><a href="https://github.com/dpinzon-dev/pos_cashier_tools" target="_blank" rel="noopener noreferrer">Ver código fuente en GitHub</a></p>
-        <h2>Créditos</h2>
-        <p>Autor y mantenedor: <strong>Diego Alexander Pinzon Camargo</strong>.</p>
+        <p>Assign a single key per action using a-z, 0-9, &lt; or &gt;.
+            Shortcuts respect text inputs, and duplicate keys within the same
+            screen and point of sale are rejected.</p>
+        <h2>Keyboard, search and navigation</h2>
+        <ul>
+            <li>Optional whole-value deletion with Backspace and use of + as Backspace.</li>
+            <li>Numeric keypad decimal key as 00 and instant digit entry options.</li>
+            <li>Arrow key navigation between order lines and quantity adjustments.</li>
+            <li>Optional Price mode when selecting a line or returning from Payment.</li>
+            <li>Search focus control and Escape to leave search without clearing it.</li>
+            <li>Optional Escape navigation from Payment to Products when no dialog is open.</li>
+        </ul>
+        <h2>Phones and touchscreens</h2>
+        <ul>
+            <li>Floating action buttons with editable emojis or short labels.</li>
+            <li>Mobile cart-first navigation and automatic payment amount keypad.</li>
+            <li>Touchscreen keypad with 0, 00 and 000, keeping the delete key.</li>
+            <li>Trash buttons on editable cart lines for touch devices.</li>
+            <li>Camera scanning adjustment to toggle scanning without recreating the screen.</li>
+        </ul>
+        <h2>Scanner calibration</h2>
+        <p>Adjust the interval threshold, minimum character count, digit commit
+            delay and scanner cooldown used by instant keyboard response.
+            Measure scanning speed in the browser, apply a recommended threshold
+            and restore the four default parameters without changing other toggles.</p>
+        <h2>Cash, receipts and weighed products</h2>
+        <ul>
+            <li>Special keys in opening, closing and cash in/out dialogs.</li>
+            <li>Optional thousands separators while entering cash amounts.</li>
+            <li>Optional change display on the screen shown after payment.</li>
+            <li>Total price entry for weighed products, with calculated weight
+                rounded to multiples of 0.005 kg (5 grams).</li>
+        </ul>
+        <h2>Configuration and monitoring</h2>
+        <ul>
+            <li>Separate settings and shortcuts for each point of sale.</li>
+            <li>Viewing and administration roles for shortcut configuration.</li>
+            <li>Local cache of the last loaded settings if the server request fails.</li>
+            <li>POS navbar indicators for sales awaiting synchronization and operations with retries.</li>
+        </ul>
+        <h2>Requirements and setup</h2>
+        <p>Requires Odoo 19, Point of Sale and POS HR. Install POS Cashier Tools,
+            assign the appropriate user permissions, then open the Cashier Tools
+            tab in the point of sale configuration. Enable the desired options,
+            save and reload the POS.</p>
+        <h2>License and source code</h2>
+        <p>GNU Affero General Public License version 3 (AGPL-3).
+            Corresponding source code is included with this module.
+            See LICENSE for the license terms and README.md for documentation
+            and source repository details.</p>
+        <h2>Credits</h2>
+        <p>Author and maintainer: <strong>Diego Alexander Pinzon Camargo</strong>.</p>
     </section>
 </body>
 </html>
