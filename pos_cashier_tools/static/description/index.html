@@ -1,80 +1,184 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8"/>
-    <title>POS Cashier Tools — Odoo 19</title>
-</head>
-<body>
-    <section class="container py-4">
-        <h1>POS Cashier Tools</h1>
-        <p>Configurable shortcuts and checkout tools for Odoo 19 cashiers
-            using physical keyboards, phones and touchscreens.</p>
-        <h2>Keyboard shortcuts by screen</h2>
-        <ul>
-            <li><strong>Products:</strong> add products with merged quantities or
-                as separate lines in Price mode; delete selected lines; switch
-                between Quantity, Price and Discount; enter 00 or 000; open
-                Payment; switch cashier; focus search; reprint the latest
-                available receipt; cancel the order with confirmation.</li>
-            <li><strong>Payment:</strong> validate payment, return to Products,
-                pay using a specific method or fill the exact outstanding
-                balance. Payment terminal flows are respected.</li>
-            <li><strong>Receipt:</strong> print the receipt, start a new order
-                or start an order with a preselected product in Price mode.</li>
-        </ul>
-        <p>Assign a single key per action using a-z, 0-9, &lt; or &gt;.
-            Shortcuts respect text inputs, and duplicate keys within the same
-            screen and point of sale are rejected.</p>
-        <h2>Keyboard, search and navigation</h2>
-        <ul>
-            <li>Optional whole-value deletion with Backspace and use of + as Backspace.</li>
-            <li>Numeric keypad decimal key as 00 and instant digit entry options.</li>
-            <li>Arrow key navigation between order lines and quantity adjustments.</li>
-            <li>Optional Price mode when selecting a line or returning from Payment.</li>
-            <li>Search focus control and Escape to leave search without clearing it.</li>
-            <li>Optional Escape navigation from Payment to Products when no dialog is open.</li>
-        </ul>
-        <h2>Phones and touchscreens</h2>
-        <ul>
-            <li>Quick-access buttons with editable emojis or short labels: phones show one or two floating buttons, or a bottom scrollable toolbar for three or more. Larger screens use floating buttons.</li>
-            <li>Mobile cart-first navigation and automatic payment amount keypad.</li>
-            <li>Touchscreen keypad with 0, 00 and 000, keeping the delete key.</li>
-            <li>Trash buttons on editable cart lines for touch devices.</li>
-            <li>Camera scanning adjustment to toggle scanning without recreating the screen.</li>
-        </ul>
-        <h2>Scanner calibration</h2>
-        <p>Adjust the interval threshold, minimum character count, digit commit
-            delay and scanner cooldown used by instant keyboard response.
-            Measure scanning speed in the browser, apply a recommended threshold
-            and restore the four default parameters without changing other toggles.</p>
-        <h2>Cash, receipts and weighed products</h2>
-        <ul>
-            <li>Special keys in opening, closing and cash in/out dialogs.</li>
-            <li>Optional thousands separators while entering cash amounts.</li>
-            <li>Optional change display on the screen shown after payment.</li>
-            <li>Total price entry for weighed products, with calculated weight
-                rounded to multiples of 0.005 kg (5 grams).</li>
-        </ul>
-        <h2>Configuration and monitoring</h2>
-        <ul>
-            <li>Separate settings and shortcuts for each point of sale.</li>
-            <li>Viewing and administration roles for shortcut configuration.</li>
-            <li>Local cache of the last loaded settings if the server request fails.</li>
-            <li>POS navbar indicators for sales awaiting synchronization and operations with retries.</li>
-        </ul>
-        <h2>Requirements and setup</h2>
-        <p>Requires Odoo 19, Point of Sale and POS HR. Install POS Cashier Tools,
-            assign the appropriate user permissions, then open the Cashier Tools
-            tab in the point of sale configuration. Enable the desired options,
-            save and reload the POS.</p>
-        <h2>License and source code</h2>
-        <p>GNU Affero General Public License version 3 (AGPL-3).
-            Corresponding source code is included with this module.
-            See LICENSE for the license terms and README.md for documentation
-            and source repository details.</p>
-        <h2>Credits</h2>
-        <p>Author and maintainer: <strong>Diego Alexander Pinzon Camargo</strong>.</p>
-    <p><a href="pos_cashier_tools_source.zip">Download corresponding source code (AGPL-3)</a></p>
+<section class="container py-4">
+<div class="bg-light border rounded p-4 mb-4">
+    <p class="small font-weight-bold" style="color:#875a7b">ODOO 19 &nbsp; / &nbsp; FREE &amp; OPEN SOURCE &nbsp; / &nbsp; AGPL-3</p>
+    <h1>POS Cashier Tools</h1>
+    <p class="lead">Your checkout, your shortcuts.</p>
+    <p>Configurable tools for cashiers using a physical keyboard, a phone or a touchscreen.
+       Set up each point of sale independently for the way your team works.</p>
+    <div class="row mt-3">
+        <div class="col-md-4 mb-2"><div class="border rounded bg-white p-3"><strong>20 shortcut actions</strong><br/>Products, Payment and Receipt.</div></div>
+        <div class="col-md-4 mb-2"><div class="border rounded bg-white p-3"><strong>Keyboard &amp; touch</strong><br/>Desktop, phones and touchscreens.</div></div>
+        <div class="col-md-4 mb-2"><div class="border rounded bg-white p-3"><strong>Configure each checkout</strong><br/>Independent settings and shortcuts.</div></div>
+    </div>
+</div>
+
+<section class="my-4"><h2>Shortcuts by screen</h2>
+<p>Each row assigns a key to an action and, where needed, a product, cashier, or payment method. Supported keys are <code>a-z</code>, <code>0-9</code>, <code>&lt;</code>, and <code>&gt;</code>, without modifier combinations. Duplicate keys within the same screen and point of sale are rejected; the same key can perform different actions on different screens.</p>
+<p>Shortcuts respect text fields: they do not trigger actions while the cashier is typing in a search field, note, or another text input.</p>
+<div class="table-responsive"><table class="table table-striped table-bordered"><thead class="thead-light"><tr>
+<th scope="col">Screen</th>
+<th scope="col">Available actions</th>
+</tr></thead><tbody>
+<tr><th scope="row">Products</th>
+<td>Add a product and merge its quantity; add it as a separate line and switch to Price mode; delete the selected line; switch to Quantity, Price, or Discount mode; enter <code>00</code> or <code>000</code>; open Payment; switch cashier; focus search; reprint the latest available receipt; cancel the order with confirmation.</td>
+</tr>
+<tr><th scope="row">Payment</th>
+<td>Validate payment; return to Products; pay using a specific method; pay the exact outstanding balance.</td>
+</tr>
+<tr><th scope="row">Receipt</th>
+<td>Create a new order; print the receipt; start an order with a preselected product in Price mode.</td>
+</tr>
+</tbody></table></div>
+<p>Payment shortcuts fill the outstanding balance using the selected method and request validation. For methods using a terminal without fast payments, they respect the terminal&#x27;s payment flow. When no method is selected for exact payment, cash is preferred, followed by the first configured method in sequence.</p>
 </section>
-</body>
-</html>
+
+<section class="my-4"><h2>Physical keyboard and order line editing</h2>
+<div class="table-responsive"><table class="table table-striped table-bordered"><thead class="thead-light"><tr><th scope="col">Feature</th><th scope="col">How it helps</th></tr></thead><tbody>
+<tr><th scope="row">Clear the whole value with Backspace</th><td>clear the value being edited instead of deleting only its last digit.</td></tr>
+<tr><th scope="row">Use <code>+</code> as Backspace</th><td>repurpose the plus key to correct amounts.</td></tr>
+<tr><th scope="row">Numeric keypad decimal key as <code>00</code></th><td><code>NumpadDecimal</code> enters two zeros; decimal punctuation elsewhere on the keyboard keeps its normal behavior.</td></tr>
+<tr><th scope="row">Instant response</th><td>reduce the delay when entering digits manually, with adjustable parameters to distinguish typing from barcode scans.</td></tr>
+<tr><th scope="row">Up/down arrows</th><td>select order lines in the cart.</td></tr>
+<tr><th scope="row">Left/right arrows</th><td>decrease or increase the selected line&#x27;s quantity by one, with a minimum quantity of one.</td></tr>
+<tr><th scope="row">Price mode on selection</th><td>automatically switch to price editing when selecting or adding an order line.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="my-4"><h2>Search and navigation</h2>
+<div class="table-responsive"><table class="table table-striped table-bordered"><thead class="thead-light"><tr><th scope="col">Feature</th><th scope="col">How it helps</th></tr></thead><tbody>
+<tr><th scope="row">Click-to-focus search</th><td>Option to prevent search from automatically receiving focus.</td></tr>
+<tr><th scope="row">Search shortcut</th><td>Configurable shortcut to focus the search field.</td></tr>
+<tr><th scope="row">Escape from search</th><td><code>Esc</code> leaves the search field without clearing the search and lets cashiers use shortcuts again.</td></tr>
+<tr><th scope="row">Escape back to Products</th><td>Option to return from Payment to Products with <code>Esc</code> when no dialog is open.</td></tr>
+<tr><th scope="row">Return-to-cart selection and Price mode</th><td>Options to select the last order line and activate Price mode when returning from Payment to Products.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="my-4"><h2>Phones and touchscreens</h2>
+<div class="table-responsive"><table class="table table-striped table-bordered"><thead class="thead-light"><tr><th scope="col">Feature</th><th scope="col">How it helps</th></tr></thead><tbody>
+<tr><th scope="row">Quick-access buttons</th><td>Quick-access buttons for configured actions, with an emoji or label of up to four characters, ordered by shortcut rows. Phones use floating buttons for one or two actions and a horizontal scrollable toolbar at the bottom for three or more. Larger screens use floating buttons.</td></tr>
+<tr><th scope="row">Cart-first mobile navigation</th><td>Option to open the mobile POS directly in the cart on startup or when starting a new sale.</td></tr>
+<tr><th scope="row">Automatic payment amount keypad</th><td>Automatically open the amount keypad when adding a payment method on mobile.</td></tr>
+<tr><th scope="row">0 / 00 / 000 touch keypad</th><td>Colombian currency keypad with a <code>0</code>, <code>00</code>, and <code>000</code> row while keeping the delete key, on phones and touchscreen devices.</td></tr>
+<tr><th scope="row">Delete editable cart lines</th><td>Trash button on editable cart lines to remove them on phones and touchscreens.</td></tr>
+<tr><th scope="row">Camera scanning toggle</th><td>Camera scanning adjustment to toggle scanning without recreating the screen.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="my-4"><h2>Barcode scanner</h2>
+<p>Instant keyboard response includes four adjustable parameters to distinguish manual typing from scanner bursts:</p>
+<div class="table-responsive"><table class="table table-striped table-bordered"><thead class="thead-light"><tr>
+<th scope="col">Parameter</th>
+<th scope="col">Initial value</th>
+<th scope="col">Purpose</th>
+</tr></thead><tbody>
+<tr><th scope="row">Interval threshold</th>
+<td>10 ms</td>
+<td>Identify fast bursts as possible scans.</td>
+</tr>
+<tr><th scope="row">Minimum characters</th>
+<td>3</td>
+<td>Require a minimum burst length to detect a scan.</td>
+</tr>
+<tr><th scope="row">Commit delay</th>
+<td>25 ms</td>
+<td>Wait for a short pause before committing manually entered digits.</td>
+</tr>
+<tr><th scope="row">Scanner cooldown</th>
+<td>250 ms</td>
+<td>Prevent trailing scan digits from reaching the numeric keypad.</td>
+</tr>
+</tbody></table></div>
+<p>Includes a browser-based speed test to measure scans and apply a recommended threshold. A reset button restores the four initial parameters without changing other toggles.</p>
+</section>
+
+<section class="my-4"><h2>Cash, receipts, and weighed products</h2>
+<div class="table-responsive"><table class="table table-striped table-bordered"><thead class="thead-light"><tr><th scope="col">Feature</th><th scope="col">How it helps</th></tr></thead><tbody>
+<tr><th scope="row">Special cash-dialog keys</th><td>Special keys in opening, closing, and cash in/out dialogs: <code>+</code> to delete and <code>.</code> or <code>,</code> to enter <code>00</code>.</td></tr>
+<tr><th scope="row">Cash thousands separators</th><td>Thousands separators in those dialogs while typing, without decimal places.</td></tr>
+<tr><th scope="row">Change display</th><td>Optional change display on the screen shown after payment, only when there is a positive amount to return.</td></tr>
+<tr><th scope="row">Weighed products by total price</th><td>Total price entry for weighed products: calculate weight from the unit price and round it to multiples of <code>0.005 kg</code> (5 grams).</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="my-4"><h2>Configuration and monitoring</h2>
+<div class="table-responsive"><table class="table table-striped table-bordered"><thead class="thead-light"><tr><th scope="col">Feature</th><th scope="col">How it helps</th></tr></thead><tbody>
+<tr><th scope="row">Per-POS configuration</th><td>Separate settings and shortcuts for each point of sale.</td></tr>
+<tr><th scope="row">Viewing and administration roles</th><td>Viewing and administration roles; administrators can manage shortcut rows and POS settings.</td></tr>
+<tr><th scope="row">Last-loaded settings cache</th><td>Local cache of the last loaded configuration to recover settings if the server request fails.</td></tr>
+<tr><th scope="row">Synchronization indicators</th><td>POS navbar indicators for sales awaiting synchronization and operations with more than one attempt.</td></tr>
+</tbody></table></div>
+<p>Options can be enabled independently to suit each checkout.</p>
+</section>
+
+<section class="my-4"><h2>See it in action</h2>
+<p class="text-muted">Screenshots use fictional demonstration data. Mouse pointers
+and their highlights have been removed for presentation; the interface is preserved.</p>
+
+<div class="row">
+
+<section class="col-md-6 mb-4">
+    <h3>Quick actions within reach</h3><p>A scrollable bottom toolbar keeps multiple configured actions together on phones. One or two actions use floating buttons; larger screens retain floating buttons.</p>
+    <figure class="text-center mb-0"><a href="17-mobile-bottom-actions.png" target="_blank" rel="noopener noreferrer"><img src="17-mobile-bottom-actions.png" class="img-fluid border rounded" width="375" height="667" alt="Mobile Products screen with seven quick-access actions below Pay and Cart"/></a>
+    <figcaption class="small text-muted mt-2">Mobile Products screen with seven quick-access actions below Pay and Cart.</figcaption></figure>
+</section>
+
+<section class="col-md-6 mb-4">
+    <h3>Mobile payment amount entry</h3><p>Open the amount keypad when adding a mobile payment. The optional touch layout provides 0, 00 and 000 while retaining the delete key.</p>
+    <figure class="text-center mb-0"><a href="15-mobile-exact-cash-payment.png" target="_blank" rel="noopener noreferrer"><img src="15-mobile-exact-cash-payment.png" class="img-fluid border rounded" width="390" height="844" alt="Mobile Cash payment dialog showing 16.00 and the 0, 00 and 000 keypad row"/></a>
+    <figcaption class="small text-muted mt-2">Mobile Cash payment dialog showing 16.00 and the 0, 00 and 000 keypad row.</figcaption></figure>
+</section>
+
+<section class="col-12 mb-4">
+    <h3>Change clearly visible</h3><p>After payment, show positive change in a dedicated panel beside the receipt. This example is a 46.00 sale paid with 50.00, leaving 4.00 change.</p>
+    <figure class="text-center mb-0"><a href="11-desktop-receipt-change.png" target="_blank" rel="noopener noreferrer"><img src="11-desktop-receipt-change.png" class="img-fluid border rounded w-100" width="1920" height="855" alt="Desktop receipt screen with a dedicated 4.00 change panel"/></a>
+    <figcaption class="small text-muted mt-2">Desktop receipt screen with a dedicated 4.00 change panel.</figcaption></figure>
+</section>
+
+<section class="col-12 mb-4">
+    <h3>Measure scanner timing</h3><p>The browser-based test reports scan timing and recommends a detection threshold after at least two samples. This capture shows sample collection in progress with one scan.</p>
+    <figure class="text-center mb-0"><a href="04-scanner-calibration-draft.png" target="_blank" rel="noopener noreferrer"><img src="04-scanner-calibration-draft.png" class="img-fluid border rounded w-100" width="1920" height="855" alt="Scanner speed test during sample collection, showing one sample and timing measurements"/></a>
+    <figcaption class="small text-muted mt-2">Scanner speed test during sample collection, showing one sample and timing measurements.</figcaption></figure>
+</section>
+
+<section class="col-12 mb-4">
+    <h3>Assign actions and quick-access buttons</h3><p>Configure keys, actions, products, cashiers and payment methods. Choose which actions are shown as buttons and customize their icons or short labels.</p>
+    <figure class="text-center mb-0"><a href="03-shortcuts-by-screen.png" target="_blank" rel="noopener noreferrer"><img src="03-shortcuts-by-screen.png" class="img-fluid border rounded w-100" width="1920" height="911" alt="Shortcut rows with keys, actions, configured products and button icons"/></a>
+    <figcaption class="small text-muted mt-2">Shortcut rows with keys, actions, configured products and button icons.</figcaption></figure>
+</section>
+
+<section class="col-12 mb-4">
+    <h3>Tune mobile controls and scanner detection</h3><p>Select mobile cart and payment behavior, enable touch line deletion and adjust the four scanner timing parameters for each checkout.</p>
+    <figure class="text-center mb-0"><a href="02-mobile-and-scanner-settings.png" target="_blank" rel="noopener noreferrer"><img src="02-mobile-and-scanner-settings.png" class="img-fluid border rounded w-100" width="1920" height="911" alt="Mobile options and four scanner detection parameters in the POS configuration"/></a>
+    <figcaption class="small text-muted mt-2">Mobile options and four scanner detection parameters in the POS configuration.</figcaption></figure>
+</section>
+
+<section class="col-12 mb-4">
+    <h3>Configure the checkout for your team</h3><p>Enable the keyboard, navigation, cash, change-display and weighed-product options your cashiers need.</p>
+    <figure class="text-center mb-0"><a href="01-keyboard-and-navigation-settings.png" target="_blank" rel="noopener noreferrer"><img src="01-keyboard-and-navigation-settings.png" class="img-fluid border rounded w-100" width="1920" height="911" alt="Keyboard and navigation settings, cash dialog options and weighed-product controls"/></a>
+    <figcaption class="small text-muted mt-2">Keyboard and navigation settings, cash dialog options and weighed-product controls.</figcaption></figure>
+</section>
+
+</div></section>
+
+<section class="bg-light border rounded p-4 my-4">
+<h2>Requirements and setup</h2>
+<ol>
+    <li>Use Odoo 19 with Point of Sale and POS HR installed.</li>
+    <li>Install POS Cashier Tools and assign the configuration viewing or administration role as appropriate.</li>
+    <li>Open your POS configuration and the Quick Access (Cashier Tools) tab.</li>
+    <li>Enable the desired options and add shortcut rows. Configure the products, cashiers and payment methods referenced by the actions.</li>
+    <li>Save and reload the POS to apply the configuration.</li>
+</ol>
+<p class="small mb-0">Hardware features require a compatible browser and devices.
+Camera scanning requires camera permission. Printers and payment terminals must
+be configured separately in Odoo. Payment shortcuts respect the terminal's authorization flow.
+The local configuration cache and sync indicators complement Odoo's existing synchronization;
+they are not a separate offline payment service.</p>
+</section>
+<h2>License and credits</h2>
+<p>Free and open source under GNU Affero General Public License version 3 (AGPL-3).
+Modification and redistribution are permitted under its terms. The addon includes
+its source code. See LICENSE and README.md.</p>
+<p>Author and maintainer: <strong>Diego Alexander Pinzon Camargo</strong>.</p>
+</section>

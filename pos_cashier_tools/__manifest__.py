@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'POS Cashier Tools',
-    'version': '19.0.3.0.10',
+    'version': '19.0.3.0.11',
     'author': 'Diego Alexander Pinzon Camargo',
     'maintainer': 'Diego Alexander Pinzon Camargo',
     'website': 'https://github.com/dpinzon-dev/pos_cashier_tools/tree/19.0',
